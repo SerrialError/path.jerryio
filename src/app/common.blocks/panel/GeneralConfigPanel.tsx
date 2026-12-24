@@ -1,7 +1,7 @@
 import { Box, ListSubheader, MenuItem, MenuItemProps, Select, SelectChangeEvent, Typography } from "@mui/material";
 import { action } from "mobx";
 import { observer } from "mobx-react-lite";
-import { Format, getAllDeprecatedFormats, getAllExperimentalFormats, getAllGeneralFormats } from "@format/Format";
+import { Format, getAllDeprecatedFormats, getAllGeneralFormats } from "@format/Format";
 import { FormInputField, clampQuantity } from "@app/component.blocks/FormInputField";
 import { Quantity, UnitOfLength } from "@core/Unit";
 import { UpdateProperties } from "@core/Command";
@@ -13,7 +13,6 @@ import { parseFormula } from "@core/Util";
 import { AssetManagerModalSymbol } from "../modal/AssetManagerModal";
 import { PanelBuilderProps, PanelInstanceProps } from "@core/Layout";
 import TuneIcon from "@mui/icons-material/Tune";
-import { isExperimentalFeaturesEnabled } from "@src/core/Preferences";
 import { OpenModalButton } from "@src/app/component.blocks/OpenModalButton";
 import { PanelBox } from "@src/app/component.blocks/PanelBox";
 import { CoordinateSystemModalSymbol } from "../modal/CoordinateSystemModal";
@@ -40,8 +39,7 @@ const GeneralConfigPanelBody = observer((props: {}) => {
 
   const allGeneralFormats = getAllGeneralFormats();
   const allDeprecatedFormats = getAllDeprecatedFormats();
-  const allExperimentalFormats = getAllExperimentalFormats();
-  const allFormats = [...allGeneralFormats, ...allDeprecatedFormats, ...allExperimentalFormats];
+  const allFormats = [...allGeneralFormats, ...allDeprecatedFormats];
   const findIndex = (format: Format) => allFormats.findIndex(x => x.getName() === format.getName());
 
   const changeFormat = action((index: number) => {
@@ -88,9 +86,6 @@ const GeneralConfigPanelBody = observer((props: {}) => {
           {allDeprecatedFormats.map(x => (
             <FormatMenuItem key={x.getName()} format={x} value={findIndex(x)} />
           ))}
-          {isExperimentalFeaturesEnabled() && <ListSubheader>Experimental</ListSubheader>}
-          {isExperimentalFeaturesEnabled() &&
-            allExperimentalFormats.map(x => <FormatMenuItem key={x.getName()} format={x} value={findIndex(x)} />)}
         </Select>
       </PanelBox>
       <PanelBox marginTop="16px">
@@ -197,21 +192,6 @@ const GeneralConfigPanelBody = observer((props: {}) => {
           {gc.coordinateSystem}
         </OpenModalButton>
       </PanelBox>
-      {/* {appPreferences.isExperimentalFeaturesEnabled && (
-        <PanelBox>
-          <FormButton
-            onClick={() => {
-              const canvas = document.querySelector(".FieldCanvas canvas") as HTMLCanvasElement;
-              canvas.toBlob(blob => {
-                if (!blob) return;
-                const item = new ClipboardItem({ "image/png": blob });
-                navigator.clipboard.write([item]);
-              });
-            }}>
-            Capture Canvas
-          </FormButton>
-        </PanelBox>
-      )} */}
       {gc.getAdditionalConfigUI()}
     </>
   );
