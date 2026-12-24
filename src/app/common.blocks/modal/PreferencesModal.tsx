@@ -7,15 +7,12 @@ import { FormEnumSelect } from "@app/component.blocks/FormEnumSelect";
 import { FormCheckbox } from "@app/component.blocks/FormCheckbox";
 import { FormInputField } from "@app/component.blocks/FormInputField";
 import { Modal } from "./Modal";
-import { enqueueInfoSnackbar } from "@app/Notice";
-import { Logger } from "@core/Logger";
 
 import "./PreferencesModal.scss";
 
 export const PreferencesModalSymbol = Symbol("PreferencesModalSymbol");
 
 export const PreferencesModal = observer(() => {
-  const logger = Logger("Preferences");
   const { appPreferences } = getAppStores();
 
   return (
@@ -52,14 +49,6 @@ export const PreferencesModal = observer(() => {
           label="Enable Google Analytics"
           checked={appPreferences.isGoogleAnalyticsEnabled}
           onCheckedChange={v => (appPreferences.isGoogleAnalyticsEnabled = v)}
-        />
-        <FormCheckbox
-          label="Enable Experimental Features"
-          checked={appPreferences.isExperimentalFeaturesEnabled}
-          onCheckedChange={v => {
-            appPreferences.isExperimentalFeaturesEnabled = v;
-            enqueueInfoSnackbar(logger, "Please refresh the page to apply this change.", 5000);
-          }}
         />
       </Card>
     </Modal>

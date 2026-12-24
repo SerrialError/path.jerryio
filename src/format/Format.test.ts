@@ -7,8 +7,6 @@ import DOMPurify from "dompurify";
 import { PointCalculationResult } from "@core/Calculation";
 import { GeneralConfig, convertFormat } from "./Config";
 import { CustomGeneralConfig, CustomPathConfig } from "./Config.test";
-import { LemLibFormatV1_0 } from "./LemLibFormatV1_0";
-import { LemLibPathConfig } from "./LemLibFormatV1_0/PathConfig";
 import { UserInterface } from "@src/core/Layout";
 
 export class CustomFormat implements Format {
@@ -182,20 +180,4 @@ test("Class transform", () => {
   expect(result.attr9).toEqual([8, 9]);
   expect(result.attr10).toEqual("123");
   expect(result.attr11).toEqual(456);
-});
-
-test("LemLibFormatV1_0", () => {
-  const format = new LemLibFormatV1_0();
-
-  const path = format.createPath();
-
-  const pc = path.pc as LemLibPathConfig;
-
-  const json = instanceToPlain(pc);
-
-  const path2 = format.createPath();
-  const pc2 = path2.pc as LemLibPathConfig;
-  plainToClassFromExist(pc2, json);
-
-  console.log("json", json);
 });
